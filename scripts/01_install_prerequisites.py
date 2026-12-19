@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # =============================================================================
 # Stage 2 - Install Kubernetes Pre-requisites
 #
@@ -7,7 +7,7 @@
 #   2. ArgoCD                       - GitOps CD controller
 #   3. External Secrets Operator    - syncs AWS Secrets Manager -> K8s Secrets
 #
-# Run from anywhere — paths are resolved relative to this script's location.
+# Run from anywhere â€” paths are resolved relative to this script's location.
 # =============================================================================
 
 import os
@@ -15,7 +15,7 @@ import subprocess
 import sys
 from datetime import datetime
 
-# Default project root is two levels above this script (infra/scripts/ → project root)
+# Default project root is two levels above this script (infra/scripts/ â†’ project root)
 DEFAULT_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # ---------------------------------------------------------------------------
@@ -81,7 +81,7 @@ def prompt(var_name, label, example, default=""):
 print()
 print("Checking required tools...")
 for tool in ["kubectl", "helm", "aws"]:
-    rc = subprocess.run(["which", tool], capture_output=True).returncode
+    rc = (0 if __import__("shutil").which(tool) else 1)
     if rc != 0:
         die(f"{tool} not found. Install it before running this script.")
 log("kubectl, helm, and aws CLI found.")

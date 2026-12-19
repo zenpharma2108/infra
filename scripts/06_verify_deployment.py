@@ -59,7 +59,7 @@ def run_cmd(args, ok_fail=False, capture=False):
 # ---------------------------------------------------------------------------
 # Verify tools
 # ---------------------------------------------------------------------------
-if subprocess.run(["which", "kubectl"], capture_output=True).returncode != 0:
+if (0 if __import__("shutil").which("kubectl") else 1) != 0:
     die("kubectl not found.")
 
 # ---------------------------------------------------------------------------
