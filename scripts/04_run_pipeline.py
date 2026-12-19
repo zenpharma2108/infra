@@ -68,7 +68,7 @@ def prompt(var_name, label, example, default=""):
 # ---------------------------------------------------------------------------
 print()
 print("Checking required tools...")
-if subprocess.run(["which", "gh"], capture_output=True).returncode != 0:
+if (0 if __import__("shutil").which("gh") else 1) != 0:
     die("gh CLI not found. Install from https://cli.github.com/ then run 'gh auth login'.")
 auth_out, auth_rc = run_cmd(["gh", "auth", "status"], capture=True, ok_fail=True)
 if auth_rc != 0:
