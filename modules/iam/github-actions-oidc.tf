@@ -9,6 +9,10 @@
 #      role-to-assume: <this role ARN>
 #   3. AWS validates the token against the registered OIDC provider and
 #      issues temporary STS credentials (valid for 1 hour max)
+#
+# Note: GitHub's OIDC "sub" claim for this org includes immutable IDs, e.g.
+#   repo:zenpharma2108@344059689/frontend@1497465758:ref:refs/heads/develop
+# The patterns below use "@*" so they match regardless of the IDs.
 
 resource "aws_iam_openid_connect_provider" "github_actions" {
   url = "https://token.actions.githubusercontent.com"
@@ -46,10 +50,12 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.github_org}/frontend:ref:refs/heads/main",
-        "repo:${var.github_org}/frontend:ref:refs/heads/develop",
-        "repo:${var.github_org}/backend:ref:refs/heads/main",
-        "repo:${var.github_org}/backend:ref:refs/heads/develop",
+        "repo:${var.github_org}@*/frontend@*:ref:refs/heads/main",
+        "repo:${var.github_org}@*/frontend@*:ref:refs/heads/develop",
+        "repo:${var.github_org}@*/frontend@*:ref:refs/heads/release/*",
+        "repo:${var.github_org}@*/backend@*:ref:refs/heads/main",
+        "repo:${var.github_org}@*/backend@*:ref:refs/heads/develop",
+        "repo:${var.github_org}@*/backend@*:ref:refs/heads/release/*",
       ]
     }
   }
